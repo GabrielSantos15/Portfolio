@@ -36,6 +36,7 @@
     max-width: 90vw;
     margin: 0 auto;
     padding: .5em;
+    /* gap: .5em; */
 }
 
 .projetoCardLink {
@@ -47,18 +48,17 @@
 .projeto {
     display: flex;
     flex-direction: column;
-    gap: .5em;
     background-color: var(--bg-card);
     transition: all .5s;
-    padding: .5rem;
     cursor: pointer;
     height: 100%;
+    padding: 0.5rem;
+    /* border: 1px solid rgba(255, 255, 255, 0.06); */
 }
 
 .projeto:hover {
     transform: translate(-.5em, -.5em);
     box-shadow: .5em .5em 0 #00000011, .5em .5em 5px #00000027, inset 5px 5px 10px #fff;
-    border-color: var(--color-primary);
 }
 
 :global(.dark) .projeto:hover {
@@ -101,19 +101,19 @@
     transition: transform 0.5s ease;
 }
 
-.projeto:hover .projetoImageWrapper img {
-    transform: scale(1.03);
-}
-
 .textContainerProjeto {
     display: flex;
     flex-direction: column;
-    gap: 0.4rem;
+    gap: 0.5rem;
+    padding: 0.5em;
     flex-grow: 1;
+    /* background-color: #000; */
+    /* color: #ffffff; */
 }
 
 .textContainerProjeto h3 {
     font-size: 1.5rem;
+    font-weight: 600;
 }
 
 .textContainerProjeto p {
@@ -132,7 +132,6 @@
     flex-wrap: wrap;
     gap: .5em;
     padding-top: 0.5rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .tecProjeto {

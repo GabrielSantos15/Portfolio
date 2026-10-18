@@ -8,7 +8,7 @@ export interface Project {
   tecnologias: string[];
   linkRepositorio: string;
   linkProjeto?: string;
-  destacado: boolean;
+  destaque: boolean;
 }
 
 export const projects: Project[] = [
@@ -34,7 +34,7 @@ export const projects: Project[] = [
     ],
     linkRepositorio: "https://github.com/GabrielSantos15/Orcapro",
     linkProjeto: "https://orcapro-sigma.vercel.app/",
-    destacado: true,
+    destaque: true,
   },
   {
     id: 2,
@@ -52,7 +52,7 @@ export const projects: Project[] = [
     tecnologias: ["React", "Node.js", "Express", "Nodemailer", "CSS"],
     linkRepositorio:
       "https://github.com/GabrielSantos15/gerador_de_email_marketing",
-    destacado: true,
+    destaque: true,
   },
   {
     id: 3,
@@ -71,7 +71,7 @@ export const projects: Project[] = [
     tecnologias: ["Power BI", "DAX", "Python", "GitHub Actions"],
     linkRepositorio:
       "https://github.com/GabrielSantos15/powerbi-portfolio-movies",
-    destacado: true,
+    destaque: true,
   },
   {
     id: 4,
@@ -96,7 +96,7 @@ export const projects: Project[] = [
     ],
     linkRepositorio: "https://github.com/GabrielSantos15/house-edge-simulator",
     linkProjeto: "https://lnkd.in/p/dah9BztG",
-    destacado: true,
+    destaque: true,
   },
   {
     id: 5,
@@ -114,7 +114,7 @@ export const projects: Project[] = [
     tecnologias: ["ReactJS", "Componentização", "LocalStorage"],
     linkRepositorio: "https://github.com/GabrielSantos15/UrbanFlow",
     linkProjeto: "https://urban-flow-kappa.vercel.app/",
-    destacado: true,
+    destaque: true,
   },
   {
     id: 6,
@@ -133,6 +133,28 @@ export const projects: Project[] = [
     tecnologias: ["React", "Node.js", "Socket.io", "CSS3"],
     linkRepositorio: "https://github.com/GabrielSantos15/Atlas-Arena",
     linkProjeto: "https://atlas-arena-quiz.vercel.app",
-    destacado: true,
+    destaque: true,
+  },
+  {
+    id: 7,
+    slug: "cine-analytics",
+    nome: "Cine Analytics",
+    tipo: "Data Analytics / BI",
+    assets: [
+      "/assets/projetos/dashboard-filmes/capa.png",
+      "/assets/projetos/dashboard-filmes/Tendencias.png",
+      "/assets/projetos/dashboard-filmes/Faturamento.png",
+      "/assets/projetos/dashboard-filmes/AtoresRank.png",
+      "/assets/projetos/dashboard-filmes/Filme.png",
+      "/assets/projetos/dashboard-filmes/Faturamento.png",
+      "/assets/projetos/dashboard-filmes/apresentacao.mp4",
+    ],
+    descricao:
+      "Dashboard analítico dos Top 500 filmes (API TMDB), com coleta automatizada em Python, modelagem DAX avançada e parâmetros dinâmicos para analisar tendências, ROI e faturamento, priorizando UX e clareza visual para apoiar decisões estratégicas.",
+    tecnologias: ["Power BI", "DAX", "Python", "API", "UX/UI", "Storytelling"],
+
+    linkRepositorio:
+      "https://github.com/GabrielSantos15/powerbi-portfolio-movies",
+    destaque: false,
   },
 ];

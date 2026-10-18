@@ -15,7 +15,7 @@ export default function ProjectShowcase() {
             </header>
 
             <div className={styles.projetosContainer}>
-                {projects.map((projeto) => (
+                {projects.filter((p) => p.destaque).map((projeto) => (
                     <Link
                         key={projeto.id}
                         href={`/projetos?projeto=${projeto.id}`}
@@ -37,8 +37,6 @@ export default function ProjectShowcase() {
                             <div className={styles.textContainerProjeto}>
                                 <h3>{projeto.nome}</h3>
                                 <p>{projeto.descricao}</p>
-                            </div>
-
                             <div className={styles.tecnologiasContainerProjeto}>
                                 {projeto.tecnologias.slice(0, 3).map((tec, index) => (
                                     <span className={styles.tecProjeto} key={index}>
@@ -54,6 +52,8 @@ export default function ProjectShowcase() {
                                     </span>
                                 )}
                             </div>
+                            </div>
+
                         </article>
                     </Link>
                 ))}

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { FaMoon, FaCircle, FaCode, FaBars, FaXmark } from "react-icons/fa6";
 import { useTheme } from "next-themes";
 import styles from "./Header.module.css";
+import Link from "next/link";
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -11,7 +12,7 @@ export default function Header() {
   const [lastScroll, setLastScroll] = useState(0);
 
   const { theme, setTheme } = useTheme();
-  
+
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -51,20 +52,21 @@ export default function Header() {
 
   return (
     <header
-      className={`${styles.siteHeader} ${visible ? styles.show : styles.hide} ${
-        menuOpen ? styles.open : ""
-      }`}
+      className={`${styles.siteHeader} ${visible ? styles.show : styles.hide} ${menuOpen ? styles.open : ""
+        }`}
     >
-      <figure className={styles.logo}>
-        <FaCode />
-      </figure>
+      <Link href="/" onClick={closeMenu}>
+        <figure className={styles.logo}>
+          <FaCode />
+        </figure>
+      </Link>
 
       <div className={menuOpen ? styles.overlay : ""} onClick={closeMenu}>
         <div className={styles.menu} onClick={(e) => e.stopPropagation()}>
           <nav className={styles.nav}>
-            <a href="#homeSection" onClick={closeMenu}>
+            <Link href="/" onClick={closeMenu}>
               Início
-            </a>
+            </Link>
             <a href="#AboutSection" onClick={closeMenu}>
               Sobre
             </a>
@@ -80,7 +82,7 @@ export default function Header() {
             <a href="#contactSection" onClick={closeMenu}>
               Contato
             </a>
-            
+
             <button
               onClick={toggleTheme}
               className={`${styles.themeToggle} ${styles.mobileThemeBtn}`}
@@ -100,7 +102,7 @@ export default function Header() {
         >
           {mounted && (theme === "dark" ? <FaCircle /> : <FaMoon />)}
         </button>
-        
+
         <button
           className={styles.menuToggle}
           onClick={() => setMenuOpen((prev) => !prev)}
@@ -109,6 +111,6 @@ export default function Header() {
           {menuOpen ? <FaXmark /> : <FaBars />}
         </button>
       </div>
-    </header>
+    </header >
   );
 }

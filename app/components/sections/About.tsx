@@ -1,6 +1,7 @@
 import Image from "next/image";
 import styles from "./About.module.css";
 import DataWave from "../ui/DataWave";
+import Button from "../ui/Button";
 
 export default function About() {
 
@@ -64,12 +65,13 @@ export default function About() {
                 </p>
 
                 {
-                    !isWorkana &&
-                    <a href="/Gabriel dos Santos - Desenvolvedor de Software.pdf" download>
-                        <button className={`${styles.downloadCv} silver-reflection-bg`}>
-                            Download CV
-                        </button>
-                    </a>
+                    !isWorkana && (
+                        <Button
+                            href="/Gabriel dos Santos - Desenvolvedor de Software.pdf"
+                            text="Download CV"
+                            download
+                        />
+                    )
                 }
             </article>
 

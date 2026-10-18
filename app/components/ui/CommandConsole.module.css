@@ -1,0 +1,75 @@
+.commandConsole {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  background: rgba(13, 13, 18, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 0.8rem 1.5rem;
+  margin-top: 1rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.cmdBtn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  padding: 0.5rem 0.8rem;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cmdBtn:hover {
+  background: rgba(182, 40, 54, 0.2);
+  border-color: #b62836;
+  color: #b62836;
+  box-shadow: 0 0 10px rgba(182, 40, 54, 0.3);
+}
+
+.cmdLabel {
+  font-family: monospace;
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .cmdLabel {
+    display: inline;
+  }
+}
+
+.consoleStatus {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-family: monospace;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.8);
+  padding: 0 0.5rem;
+}
+
+.projectNumber {
+  color: #b62836;
+  font-weight: bold;
+}
+
+.separator {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.screenIndicator {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.6);
+}
