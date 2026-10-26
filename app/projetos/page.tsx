@@ -107,7 +107,8 @@ export default function ProjetosPage() {
             </div>
           </aside>
           <section aria-label="Visualizador do Projeto">
-            <ProjectTV projeto={projetoAtivo} currentScreen={currentScreen} />
+            <ProjectTV projeto={projetoAtivo} currentScreen={currentScreen} onPrevScreen={handlePrevScreen}
+              onNextScreen={handleNextScreen} />
           </section>
         </div>
         <CommandConsole

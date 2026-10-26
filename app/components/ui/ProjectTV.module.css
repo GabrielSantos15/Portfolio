@@ -2,7 +2,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 100%;
+  width: 95vw;
   max-width: 900px;
   perspective: 1000px;
 }
@@ -22,7 +22,8 @@
 /* Ecrã */
 .tvScreen {
   background-color: #000000;
-  width: 100%;
+  width: 1920px;
+  max-width: 100%;
   aspect-ratio: 16 / 9;
   position: relative;
   overflow: hidden;
@@ -36,12 +37,12 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  animation: fadeIn 0.5s ease-in;
 }
 
-.noSignalContainer {
-  position: absolute;
-  inset: 0;
+.noSignalContainer,.blackPlaceholder {
+  display: block;
+  max-width: 100%;
+  height: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -72,8 +73,6 @@
   height: 100%;
   pointer-events: none;
   z-index: 2;
-  background: #000000;
-  animation: tvOn 1s ease-out forwards;
 }
 
 /* LED / Logo */
@@ -108,14 +107,12 @@
 .tvStand {
   width: 60%;
   height: 8px;
-  background: linear-gradient(
-    90deg,
-    #5a5a5a 0%,
-    #d1d1d1 20%,
-    #f2f2f2 50%,
-    #d1d1d1 80%,
-    #5a5a5a 100%
-  );
+  background: linear-gradient(90deg,
+      #5a5a5a 0%,
+      #d1d1d1 20%,
+      #f2f2f2 50%,
+      #d1d1d1 80%,
+      #5a5a5a 100%);
   border-radius: 0 0 4px 4px;
   box-shadow:
     0 1px 2px rgba(0, 0, 0, 0.3),
@@ -181,18 +178,30 @@
   0% {
     filter: brightness(0);
   }
+
   100% {
     filter: brightness(1);
   }
 }
 
 @keyframes tvNoise {
-  0%, 100% {
+
+  0%,
+  100% {
     opacity: 0.2;
   }
+
   50% {
     opacity: 0.5;
   }
+}
+
+.tvOn {
+  animation: tvOn 1s ease forwards;
+}
+
+.fadeIn {
+  animation: fadeIn 1s ease forwards;
 }
 
 @keyframes tvOn {
@@ -201,27 +210,71 @@
     background: #000000;
     transform: scaleY(0);
   }
+
   20% {
     opacity: 1;
     transform: scaleY(0.05);
     background: #ffffff;
   }
+
   40% {
     transform: scaleY(1.2);
     background: #000000;
   }
+
   60% {
     opacity: 0.8;
-    background: repeating-linear-gradient(
-      0deg,
-      #ffffff 0px,
-      #ffffff 1px,
-      #000000 2px
-    );
+    background: repeating-linear-gradient(0deg,
+        #ffffff 0px,
+        #ffffff 1px,
+        #000000 2px);
     animation: tvNoise 0.1s infinite;
   }
+
   100% {
     opacity: 0;
     transform: scaleY(1);
   }
+}
+
+.fullscreenBtn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 10;
+  background: #000000;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 6px;
+  padding: 8px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.tvScreen:hover .fullscreenBtn,
+.fullscreenBtn:focus-visible {
+  opacity: 1;
+}
+
+/* Em telas touch não existe hover, então deixa sempre visível */
+@media (hover: none) {
+  .fullscreenBtn {
+    opacity: 1;
+  }
+}
+
+/* Quando o .tvScreen entra em fullscreen */
+.tvScreen:fullscreen {
+  width: 100vw;
+  height: 100vh;
+  background: #000;
+  border-radius: 0;
+}
+
+.tvScreen:fullscreen .assetWrapper,
+.tvScreen:fullscreen .assetContent {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* mantém proporção sem cortar */
 }
