@@ -10,7 +10,7 @@ import ProjectShowcase from "./components/sections/ProjectShowcase";
 export default function Home() {
   return (
     <main>
-      <Header ></Header>
+      <Header initialTransparent></Header>
       <Hero ></Hero>
       <About></About>
       <SkillsMarquee></SkillsMarquee>

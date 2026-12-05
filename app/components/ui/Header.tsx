@@ -6,7 +6,11 @@ import { useTheme } from "next-themes";
 import styles from "./Header.module.css";
 import Link from "next/link";
 
-export default function Header() {
+export default function Header({
+  initialTransparent = false,
+}: {
+  initialTransparent?: boolean;
+}) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [visible, setVisible] = useState(true);
   const [lastScroll, setLastScroll] = useState(0);
@@ -52,8 +56,12 @@ export default function Header() {
 
   return (
     <header
-      className={`${styles.siteHeader} ${visible ? styles.show : styles.hide} ${menuOpen ? styles.open : ""
-        }`}
+      className={`
+    ${styles.siteHeader} 
+    ${visible ? styles.show : styles.hide} 
+    ${menuOpen ? styles.open : ""} 
+    ${initialTransparent ? styles.initialTransparent : ""}
+  `}
     >
       <Link href="/" onClick={closeMenu}>
         <figure className={styles.logo}>

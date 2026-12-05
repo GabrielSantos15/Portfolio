@@ -10,6 +10,7 @@ import Image from "next/image";
 import Button from "../components/ui/Button";
 import DataWave from "../components/ui/DataWave";
 import CommandConsole from "../components/ui/CommandConsole";
+import { FaGithub } from "react-icons/fa6";
 
 export default function ProjetosPage() {
   const searchParams = useSearchParams();
@@ -120,7 +121,7 @@ export default function ProjetosPage() {
           onNextScreen={handleNextScreen}
         />
 
-        {/* Lado Direito: Lista de Seleção Rápida dos Projetos */}
+      
         <div className={styles.projectsGrid}>
           {projects.map((projeto, index) => {
             const isActive = index === projectIndex;
@@ -147,6 +148,15 @@ export default function ProjetosPage() {
               </button>
             );
           })}
+
+          <button
+            key={"viewmore"}
+            onClick={() => window.open("https://github.com/GabrielSantos15", "_blank")}
+            className={`${styles.projectCardBtn} ${styles.viewMoreCard}`}
+          >
+          <FaGithub></FaGithub>
+            <h4>Ver mais</h4>
+          </button>
         </div>
 
       </div>

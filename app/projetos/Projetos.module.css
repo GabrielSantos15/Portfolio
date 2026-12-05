@@ -3,7 +3,7 @@
   display: flex;
   flex-direction: column;
   position: relative;
-  overflow: hidden;
+  overflow: clip;
 }
 
 .mainContainer::before {
@@ -13,8 +13,7 @@
   right: -30%;
   width: 220vw;
   height: 70vw;
-  background-image: radial-gradient(#B62836, #3b0007);
-  /* inclinação */
+  background-image: radial-gradient(var(--color-primary-soft),var(--color-primary-darker));
   transform: skewY(-45deg) translateY(70%);
   z-index: -1;
 }
@@ -23,14 +22,59 @@
   display: flex;
   flex-direction: column;
   gap: 2rem;
+  padding: 2em 0;
   margin: 0 auto;
   width: 100%;
+  max-width: 1800px;
+  align-items: center;
 }
+
+.presentationContainer {
+  display: grid;
+  width: min(100%, 1700px);
+  min-width: 0;
+  margin: auto;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  align-items: center;
+  justify-items: center;
+  grid-template-areas:
+    "info tv"
+    "command command";
+}
+
+@media (max-width: 1526px) {
+  .presentationContainer {
+    grid-template-columns: 1fr;
+
+    grid-template-areas:
+      "tv"
+      "command"
+      "info";
+
+  }
+
+  .projectInfo {
+    grid-area: info;
+    width: 100%;
+  }
+
+  .tvSection {
+    grid-area: tv;
+    width: 100%;
+  }
+
+  .commandContainer {
+    grid-area: command;
+    width: 100%;
+  }
+}
+
 
 /* Secção da TV / Esquerda */
 .tvSection {
-  padding: 2rem;
-  padding-top: 5em;
+  margin: auto;
+  grid-area: tv;
   position: relative;
   flex: 1;
   display: flex;
@@ -49,6 +93,7 @@
 }
 
 .projectInfo {
+  grid-area: info;
   position: relative;
   background: rgba(13, 13, 18, 0.75);
   color: #fff;
@@ -62,8 +107,9 @@
   display: flex;
   flex-direction: column;
   gap: 1.2rem;
-  max-width: 520px;
 
+  width: calc(100% - 2em);
+  max-width: 650px;
 
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5),
     inset 0 1px 0 rgba(255, 255, 255, 0.1);
@@ -82,7 +128,7 @@
 .projectInfo::before {
   top: 0;
   right: 0;
-  background: 
+  background:
     linear-gradient(to left, var(--color-primary), transparent) top / 100% 3px no-repeat,
     linear-gradient(to bottom, var(--color-primary), transparent) right / 3px 100% no-repeat;
 }
@@ -91,7 +137,7 @@
 .projectInfo::after {
   bottom: 0;
   left: 0;
-  background: 
+  background:
     linear-gradient(to right, var(--color-primary), transparent) bottom / 100% 3px no-repeat,
     linear-gradient(to top, var(--color-primary), transparent) left / 3px 100% no-repeat;
 }
@@ -123,6 +169,7 @@
 
 .techStackList {
   display: flex;
+  flex-wrap: wrap;
   list-style: none;
   gap: .3em;
 }
@@ -134,8 +181,8 @@
   opacity: .7;
   font-family: .7rem;
   height: fit-content;
-  border: 1px solid  #ffffff8c;
-  background-color: #1212131a ;
+  border: 1px solid #ffffff8c;
+  background-color: #1212131a;
   padding: .2rem .5rem;
   border-radius: 5px;
 }
@@ -146,62 +193,164 @@
 }
 
 
+.commandContainer {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  grid-area: command;
+}
+
 /* Sidebar / Direita */
 .projectsGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(450px, 90vw), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(450px, 100%), 1fr));
   gap: .5em;
   justify-content: center;
   background-color: var(--bg-card);
   width: 100%;
-  max-width: 90vw;
   margin: 0 auto;
   padding: .5em;
 }
 
 .projectCardBtn {
-  filter: grayscale(1) brightness(.7);
+  position: relative;
+  background: rgba(15, 15, 22, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  aspect-ratio: 16 / 9;
 }
 
 .projectCardBtn:hover {
-  border-color: var(--corTema, #ff3333);
-  background: rgba(255, 51, 51, 0.05);
+  border-color: var(--color-primary);
+  box-shadow: 0 0 20px rgba(182, 40, 54, 0.3);
+  transform: translateY(-4px);
+}
+
+.projectCardBtn:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
 }
 
 .projectCardBtn.active {
-  filter: grayscale(0) brightness(1);
-  border-color: var(--corTema, #ff3333);
-  background: rgba(255, 51, 51, 0.1);
-  box-shadow: 0 0 15px rgba(255, 51, 51, 0.15);
+  border-color: var(--color-primary);
+  background: rgba(182, 40, 54, 0.15);
+  box-shadow: 0 0 25px rgba(182, 40, 54, 0.4);
 }
 
-.projectIndex {
-  font-size: 0.8rem;
-  color: var(--corTema, #ff3333);
-  font-family: monospace;
-  font-weight: bold;
-}
-
-.projectName {
-  margin: 0;
-  font-size: 1.05rem;
-  font-weight: 500;
-  color: #fff;
-}
-
+/* Container da Imagem */
 .projetoImageWrapper {
-  aspect-ratio: 16/9;
-  width: 100%;
-
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
 }
 
 .projetoImage {
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) brightness(.7);
+  transition: filter 0.3s ease;
 }
 
+.projectCardBtn:hover .projetoImage,
+.projectCardBtn.active .projetoImage {
+  filter: grayscale(0) brightness(1);
+}
+
+/* Número e Título no Topo / Sobrepostos em estilo HUD */
 .textContainerProjeto {
-  background: #000;
-  color: #fff;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
   display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem 1rem;
+  background: linear-gradient(180deg, rgba(5, 5, 8, 0.9) 0%, rgba(5, 5, 8, 0) 100%);
+  z-index: 2;
+}
+
+.numberProjeto {
+  font-family: monospace;
+  font-size: 1rem;
+  font-weight: bold;
+  color: var(--color-primary);
+  letter-spacing: 2px;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 2px 8px;
+  border-left: 2px solid var(--color-primary);
+}
+
+.textContainerProjeto h3 {
+  font-size: 0.95rem;
+  color: #ffffff;
+  font-weight: 600;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+  margin: 0;
+}
+
+.viewMoreCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .75rem;
+
+  min-height: 220px;
+
+  background:
+    linear-gradient(
+      45deg,
+      rgba(53, 53, 53, 0.02),
+      rgba(43, 43, 43, 0.05)
+    );
+
+  color: var(--text-muted);
+
+  border: 2px dashed rgba(104, 104, 104, 0.199);
+
+  transition: .3s;
+}
+:global(.dark) .viewMoreCard {
+    background:
+    linear-gradient(
+      45deg,
+      rgba(255,255,255,.02),
+      rgba(255,255,255,.05)
+    );
+
+}
+
+.viewMoreCard svg {
+  font-size: 3rem;
+  opacity: .6;
+  transition: .3s;
+}
+
+.viewMoreCard h4 {
+  margin: 0;
+  font-size: .95rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-family: var(--font-heading);
+  letter-spacing: .08em;
+}
+
+.viewMoreCard span {
+  font-size: .8rem;
+  opacity: .5;
+}
+
+.viewMoreCard:hover {
+  border-color: var(--color-primary);
+  color: inherit;
+}
+
+.viewMoreCard:hover svg {
+  opacity: 1;
+  transform: translateY(-2px);
 }

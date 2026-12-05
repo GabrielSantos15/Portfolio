@@ -85,7 +85,6 @@ export default function ProjectTV({
   );
 }
 
-// Subcomponente ScreenAsset (mantém igual ao que você já tinha)
 function ScreenAsset({ path, alt, isModalOpen }: { path: string; alt: string, isModalOpen: boolean }) {
   if (!path) return null;
 
@@ -107,7 +106,6 @@ function ScreenAsset({ path, alt, isModalOpen }: { path: string; alt: string, is
         videoRef.current.pause();
       } else {
         videoRef.current?.play().catch(() => {
-          // Ignora erros caso o browser bloqueie o autoplay automático
         });
       }
     }

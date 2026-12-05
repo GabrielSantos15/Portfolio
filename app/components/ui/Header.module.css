@@ -1,5 +1,5 @@
 .siteHeader {
-  position: fixed;
+  position: sticky;
   top: 0;
   width: 100%;
   z-index: 1000;
@@ -7,10 +7,15 @@
   align-items: center;
   justify-content: space-between;
   padding: .5rem 1rem;
-  /* color: #fff; */
-  /* text-shadow: 2px 2px 2px #3636364b; */
-  background: transparent;
-  transition: all 0.3s ease, transform 0.3s ease;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(25px);
+  background-color: var(--bg-secondary);
+  border-bottom: 1px solid #fff;
+  box-shadow: 0px 5px 5px #00000030;
+}
+
+:global(body.dark) .siteHeader {
+  box-shadow: 0px 5px 5px #00000071;
 }
 
 .logo {
@@ -18,19 +23,19 @@
   font-size: 1.5rem;
 }
 
-:global(body.scrolled) .siteHeader {
-  backdrop-filter: blur(25px);
-  background-image: linear-gradient(#9494947e, #68686844);
-  border-bottom: 2px solid #fff;
+.initialTransparent {
+  position: fixed;
 }
 
-:global(body.scrolled.dark) .siteHeader {
-  backdrop-filter: blur(15px);
-  background-image: linear-gradient(#0000003a, #00000042);
-  border-bottom: 2px solid #fff;
+:global(body:not(.scrolled)) .initialTransparent {
+  background: transparent;
+  backdrop-filter: none;
+  border: none;
+  box-shadow: none;
 }
 
 .siteHeader.hide {
+  box-shadow: none;
   transform: translateY(-100%);
 }
 
@@ -45,7 +50,8 @@
   right: -100%;
   width: 70%;
   height: 100vh;
-  background: var(--bg-primary); /* Atualizado */
+  background: var(--bg-primary);
+  /* Atualizado */
   display: flex;
   flex-direction: column;
   padding-top: 5rem;
@@ -73,7 +79,8 @@
 .nav a {
   position: relative;
   text-decoration: none;
-  color: inherit; /* Herdará a cor corretamente baseada no tema */
+  color: inherit;
+  /* Herdará a cor corretamente baseada no tema */
   font-size: 1.2rem;
   font-weight: 500;
   border-bottom: 1px solid #ffffff57;
@@ -86,7 +93,8 @@
   display: grid;
   width: 0%;
   height: 3px;
-  background-image: linear-gradient(90deg, var(--color-primary), transparent); /* Atualizado */
+  background-image: linear-gradient(90deg, var(--color-primary), transparent);
+  /* Atualizado */
   transition: all ease-out .3s;
 }
 
@@ -107,6 +115,7 @@
   background: none;
   color: inherit;
 }
+
 .menuToggle {
   font-size: 1.8rem;
 }
@@ -120,9 +129,10 @@
   display: none;
 }
 
-.themeToggle:hover, 
+.themeToggle:hover,
 .menuToggle:hover {
-  color: var(--color-primary); /* Atualizado */
+  color: var(--color-primary);
+  /* Atualizado */
 }
 
 /* --- DESKTOP --- */
