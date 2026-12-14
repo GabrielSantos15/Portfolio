@@ -1,0 +1,188 @@
+.timelineItem {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "period"
+    "institution"
+    "cards";
+  align-items: center;
+  align-content: center;
+  text-align: left;
+  background-color: var(--bg-card);
+  margin: 1em 0;
+}
+
+.timelineItemInstitution {
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+  margin: auto;
+  padding: 1em;
+}
+
+.timelineItemInstitution {
+  grid-area: institution;
+  align-items: start;
+}
+
+.logoIcon {
+  display: block;
+  width: min(120px, 20%);
+  aspect-ratio: 1/1;
+  border-radius: 5px;
+  object-fit: cover;
+}
+
+.timelineItemTitle {
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  align-items: start;
+  gap: 1em;
+}
+
+.timelineItemTitle span h3 {
+  font-size: clamp(1.4rem, 4vw, 1.8rem);
+}
+
+.timelineItemTitle nav {
+  display: flex;
+  margin-top: 0.5em;
+  gap: 0.5em;
+}
+
+.timelineItemTitle nav a {
+  all: unset;
+  font-size: clamp(1.4rem, 4vw, 1.8rem);
+  cursor: pointer;
+  opacity: 0.4;
+  transition: 0.5s;
+}
+
+.timelineItemTitle nav a:hover {
+  color: var(--color-primary);
+  opacity: 1;
+}
+
+.timelineItemInstitution>p {
+  font-size: clamp(0.9rem, 2vw, 1.2rem);
+}
+
+.skillsTimeline {
+  display: flex;
+  justify-content: start;
+  flex-wrap: wrap;
+  gap: 0.5em;
+}
+
+.technology {
+  padding: 4px 8px;
+  border-radius: 5px;
+  border: 1px solid var(--bg-secondary);
+  background-color: color-mix(in srgb, var(--bg-secondary) 45%, transparent);
+}
+
+.timelineItemPeriod {
+  grid-area: period;
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: fit-content;
+  width: 126px;
+  text-wrap: nowrap;
+  transform: translateY(-50%);
+  scale: 1;
+}
+
+.periodDate {
+  font-weight: bold;
+  background-color: var(--bg-card);
+  box-shadow: 5px 5px 10px #00000021;
+  padding: 4px 8px 4px 1.3rem;
+  border-radius: 0 5px 5px 0;
+  overflow: hidden;
+}
+
+.periodBullet {
+  position: absolute;
+  display: block;
+  width: 1.3rem;
+  aspect-ratio: 1;
+  background-color: var(--color-primary);
+  background-image: radial-gradient(#fff, var(--color-primary));
+  box-shadow: 0 0 20px var(--color-primary);
+  border-radius: 5%;
+  transform: translate(-50%) rotate(45deg);
+}
+
+@media (min-width: 1200px) {
+  .timelineItem {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "period period"
+      "institution cards";
+  }
+}
+
+@media (min-width: 1600px) {
+  .timelineItem {
+    grid-template-columns: 1fr auto 1fr;
+    grid-template-areas: "cards period institution";
+    background-color: transparent;
+  }
+
+  .timelineItem:nth-child(even) {
+    grid-template-areas: "institution period cards";
+  }
+
+  .timelineItemInstitution {
+    clip-path: polygon(0 0,
+        100% 0,
+        100% calc(100% - 10px),
+        calc(100% - 10px) 100%,
+        0 100%);
+    border-radius: 0;
+    background-color: var(--bg-card);
+  }
+
+  .timelineItemInstitution,
+  .timelineItemCards {
+    width: min(650px, 100%);
+  }
+
+  .timelineItemPeriod {
+    justify-content: center;
+    background-color: var(--color-primary);
+    background-image: linear-gradient(-45deg,
+        color-mix(in srgb, var(--color-primary-dark) 70%, #000),
+        var(--color-primary),
+        #ffffff);
+    color: #fff;
+    box-shadow:
+      0 0 5px color-mix(in srgb, var(--color-primary) 70%, #ffffff),
+      0 0 10px color-mix(in srgb, var(--color-primary) 70%, #ffffffda),
+      0 0 20px color-mix(in srgb, var(--color-primary) 70%, #ffffff93),
+      0 0 40px color-mix(in srgb, var(--color-primary) 70%, #ffffff5d);
+    padding: 8px 16px;
+    scale: 1;
+    border-radius: 15px;
+  }
+
+  .periodDate {
+    background-color: transparent;
+    box-shadow: none;
+    padding: 0;
+    border-radius: 0;
+  }
+
+  .periodBullet {
+    display: none;
+  }
+
+  .timelineItemTitle {
+    flex-direction: row;
+    justify-content: start;
+    align-items: center;
+    gap: 1em;
+  }
+}

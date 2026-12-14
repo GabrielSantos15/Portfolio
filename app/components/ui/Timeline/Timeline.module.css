@@ -1,0 +1,56 @@
+.trajectorySection {
+  min-height: 100dvh;
+  padding: 1em;
+  background-color: var(--bg-secondary);
+}
+
+.sectionHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+  margin: 2em 0;
+}
+
+.sectionHeader h2 {
+  text-align: center;
+  font-size: clamp(2.2rem, 3vw, 4rem);
+  text-transform: uppercase;
+  font-family: var(--font-heading);
+}
+
+.sectionHeader p {
+  text-align: center;
+  font-size: clamp(1.1rem, 2vw, 1.3rem);
+}
+
+.trajectoryContainer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: fit-content;
+}
+
+.timelineCentralLine {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: top;
+  transform: translateX(-50%) scaleY(0);
+  width: 5px;
+  height: 100%;
+  background-image: linear-gradient(
+    transparent,
+    color-mix(in srgb, var(--color-primary) 70%, transparent),
+    var(--color-primary),
+    color-mix(in srgb, var(--color-primary) 70%, transparent),
+    transparent
+  );
+  z-index: 0;
+}
+
+@media (min-width: 1600px) {
+  .timelineCentralLine {
+    left: 50%;
+  }
+}

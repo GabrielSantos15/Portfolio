@@ -6,6 +6,9 @@ import SkillsMarquee from "./components/sections/SkillsMarquee";
 import ServiceCards from "./components/sections/ServiceCards";
 import GsapMarquee from "./components/ui/GsapMarquee";
 import ProjectShowcase from "./components/sections/ProjectShowcase";
+import Timeline from "./components/ui/Timeline/Timeline";
+import { experience } from "./data/experiencia";
+import { formacao } from "./data/formacao";
 
 export default function Home() {
   return (
@@ -17,7 +20,21 @@ export default function Home() {
       <ServiceCards></ServiceCards>
       <GsapMarquee></GsapMarquee>
       <ProjectShowcase></ProjectShowcase>
+      <Timeline
+        entries={experience}
+        title="Experiência"
+        subtitle="Vivência corporativa que converte aprendizado em resultados, construindo sistemas eficientes através de colaboração e inovação."
+      />
+      <Timeline
+        entries={formacao}
+        title="Formação"
+        subtitle="
+        Formação que conecta conhecimento, prática e visão de futuro para
+        criar tecnologia com propósito.
+      "
+      />
       <section style={{ height: 900 }}></section>
+      
     </main>
   );
 }
