@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { Suspense, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Header from "../components/ui/Header";
 import ProjectTV from "../components/ui/ProjectTV";
@@ -13,14 +13,34 @@ import CommandConsole from "../components/ui/CommandConsole";
 import { FaGithub } from "react-icons/fa6";
 
 export default function ProjetosPage() {
+  return (
+    <Suspense fallback={<ProjectsView initialProjectIndex={0} />}>
+      <ProjectsRoute />
+    </Suspense>
+  );
+}
+
+function ProjectsRoute() {
   const searchParams = useSearchParams();
   const projetoIdParam = searchParams.get("projeto");
+  const initialProjectIndex = projects.findIndex(
+    (project) => project.id.toString() === projetoIdParam
+  );
 
-  // Define o projeto inicial com base na URL
-  const projetoInicial =
-    projects.find((p) => p.id.toString() === projetoIdParam) || projects[0];
+  return (
+    <ProjectsView
+      key={projetoIdParam ?? "default"}
+      initialProjectIndex={initialProjectIndex === -1 ? 0 : initialProjectIndex}
+    />
+  );
+}
 
-  const [projectIndex, setProjectIndex] = useState(0);
+function ProjectsView({
+  initialProjectIndex,
+}: {
+  initialProjectIndex: number;
+}) {
+  const [projectIndex, setProjectIndex] = useState(initialProjectIndex);
   const projetoAtivo = projects[projectIndex];
   const [currentScreen, setCurrentScreen] = useState(0);
 
@@ -49,22 +69,6 @@ export default function ProjetosPage() {
       prev === projetoAtivo.assets.length - 1 ? 0 : prev + 1
     );
   };
-
-
-  // projectCardBtnncroniza o estado caso o parâmetro de busca mude
-  useEffect(() => {
-    if (projetoIdParam) {
-      const encontradoIndex = projects.findIndex(
-        (p) => p.id.toString() === projetoIdParam
-      );
-      if (encontradoIndex !== -1) setProjectIndex(encontradoIndex);
-    }
-  }, [projetoIdParam]);
-
-
-  useEffect(() => {
-    setCurrentScreen(0)
-  }, [projetoAtivo])
 
   return (
     <main className={styles.mainContainer}>
@@ -108,8 +112,13 @@ export default function ProjetosPage() {
             </div>
           </aside>
           <section aria-label="Visualizador do Projeto">
-            <ProjectTV projeto={projetoAtivo} currentScreen={currentScreen} onPrevScreen={handlePrevScreen}
-              onNextScreen={handleNextScreen} />
+            <ProjectTV
+              key={projetoAtivo.id}
+              projeto={projetoAtivo}
+              currentScreen={currentScreen}
+              onPrevScreen={handlePrevScreen}
+              onNextScreen={handleNextScreen}
+            />
           </section>
           <div className={styles.commandContainer}>
             <CommandConsole
@@ -130,7 +139,12 @@ export default function ProjetosPage() {
             return (
               <button
                 key={projeto.id}
-                onClick={() => setProjectIndex(index)}
+                onClick={() => {
+                  if (index !== projectIndex) {
+                    setProjectIndex(index);
+                    setCurrentScreen(0);
+                  }
+                }}
                 className={`${styles.projectCardBtn} ${isActive ? styles.active : ""}`}
               >
                 <figure className={styles.projetoImageWrapper}>

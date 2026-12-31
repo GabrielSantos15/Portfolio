@@ -1,10 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { FaMoon, FaCircle, FaBars, FaXmark } from "react-icons/fa6";
 import { useTheme } from "next-themes";
 import styles from "./Header.module.css";
 import Link from "next/link";
+
+const subscribeToNothing = () => () => {};
+const getClientSnapshot = () => true;
+const getServerSnapshot = () => false;
 
 export default function Header({
   initialTransparent = false,
@@ -16,12 +20,11 @@ export default function Header({
   const [lastScroll, setLastScroll] = useState(0);
 
   const { theme, setTheme } = useTheme();
-
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useSyncExternalStore(
+    subscribeToNothing,
+    getClientSnapshot,
+    getServerSnapshot
+  );
 
   useEffect(() => {
     const onScroll = () => {

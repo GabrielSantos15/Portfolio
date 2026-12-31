@@ -90,7 +90,8 @@ export default function ProjectModal({
         <div className={styles.modalHeader}>
           <DataWave />
           <span className={styles.modalTitle}>
-            // {projeto.nome} — TELA {currentScreen + 1} / {projeto.assets.length}
+            {"// "}
+            {projeto.nome} — TELA {currentScreen + 1} / {projeto.assets.length}
           </span>
           <button className={styles.closeModalBtn} onClick={onClose} aria-label="Fechar">
             <FaXmark />

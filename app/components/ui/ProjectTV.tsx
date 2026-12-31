@@ -22,14 +22,7 @@ export default function ProjectTV({
   onPrevScreen,
   onNextScreen,
 }: ProjectTVProps) {
-  const [animateOn, setAnimateOn] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
-
-  useEffect(() => {
-    setAnimateOn(true);
-    const timeout = setTimeout(() => setAnimateOn(false), 600);
-    return () => clearTimeout(timeout);
-  }, [projeto]);
 
   if (!projeto || !projeto.assets) return null;
   const currentAsset = projeto.assets[currentScreen];
@@ -39,7 +32,7 @@ export default function ProjectTV({
       <div className={styles.tvWrapper}>
         <div className={styles.tvBezel}>
           <div className={styles.tvScreen}>
-            <div className={`${styles.tvGlare} ${animateOn ? styles.tvOn : ""}`}></div>
+            <div className={`${styles.tvGlare} ${styles.tvOn}`}></div>
 
             {currentAsset && (
               <button
@@ -54,13 +47,14 @@ export default function ProjectTV({
 
             {currentAsset ? (
               <ScreenAsset
+                key={currentAsset}
                 path={currentAsset}
                 alt={`${projeto.nome} tela ${currentScreen + 1}`}
                 isModalOpen={isModalOpen}
               />
             ) : (
               <div className={styles.noSignalContainer}>
-                <span className={styles.noSignalText}>// NO_SIGNAL</span>
+                <span className={styles.noSignalText}>{"// NO_SIGNAL"}</span>
                 <span className={styles.noSignalSub}>ASSET NOT FOUND [{currentScreen + 1}]</span>
               </div>
             )}
@@ -85,35 +79,27 @@ export default function ProjectTV({
   );
 }
 
-function ScreenAsset({ path, alt, isModalOpen }: { path: string; alt: string, isModalOpen: boolean }) {
-  if (!path) return null;
-
+function ScreenAsset({
+  path,
+  alt,
+  isModalOpen,
+}: {
+  path: string;
+  alt: string;
+  isModalOpen: boolean;
+}) {
   const extension = path.split(".").pop()?.toLowerCase() || "";
   const isImage = ["png", "jpg", "jpeg", "webp"].includes(extension);
   const [loaded, setLoaded] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [animateFade, setAnimateFade] = useState(false);
 
   useEffect(() => {
-    setAnimateFade(true);
-    const timeout = setTimeout(() => setAnimateFade(false), 500);
-    return () => clearTimeout(timeout);
-  }, [path]);
-
-  useEffect(() => {
-    if (!isImage) {
-      if (videoRef.current && !isImage) {
-        videoRef.current.pause();
-      } else {
-        videoRef.current?.play().catch(() => {
-        });
-      }
+    if (!isImage && videoRef.current) {
+      videoRef.current.pause();
     }
-  }, [isModalOpen]);
+  }, [isImage, isModalOpen]);
 
-  useEffect(() => {
-    setLoaded(false);
-  }, [path]);
+  if (!path) return null;
 
   return (
     <div className={styles.assetWrapper}>
@@ -124,16 +110,14 @@ function ScreenAsset({ path, alt, isModalOpen }: { path: string; alt: string, is
           alt={alt}
           width={1920}
           height={1080}
-          className={`${styles.assetContent} ${loaded ? styles.assetVisible : styles.assetHidden} ${animateFade ? styles.fadeIn : ""
-            }`}
-          onLoadingComplete={() => setLoaded(true)}
+          className={`${styles.assetContent} ${loaded ? styles.assetVisible : styles.assetHidden} ${styles.fadeIn}`}
+          onLoad={() => setLoaded(true)}
         />
       ) : (
         <video
           ref={videoRef}
           src={path}
-          className={`${styles.assetContent} ${loaded ? styles.assetVisible : styles.assetHidden} ${animateFade ? styles.fadeIn : ""
-            }`}
+          className={`${styles.assetContent} ${loaded ? styles.assetVisible : styles.assetHidden} ${styles.fadeIn}`}
           poster="/assets/Gabriel_foto.png"
           autoPlay
           loop

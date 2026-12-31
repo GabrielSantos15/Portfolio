@@ -67,7 +67,7 @@ export default function About() {
                 {
                     !isWorkana && (
                         <Button
-                            href="/Gabriel dos Santos - Desenvolvedor de Software.pdf"
+                            href="/Gabriel dos Santos - Desenvolvimento e Tecnologia.pdf"
                             text="Download CV"
                             download
                         />
