@@ -111,15 +111,17 @@ export default function ProjetosPage() {
             <ProjectTV projeto={projetoAtivo} currentScreen={currentScreen} onPrevScreen={handlePrevScreen}
               onNextScreen={handleNextScreen} />
           </section>
+          <div className={styles.commandContainer}>
+            <CommandConsole
+              currentScreen={currentScreen}
+              totalScreens={projetoAtivo.assets.length}
+              onPrevProject={handlePrevProject}
+              onNextProject={handleNextProject}
+              onPrevScreen={handlePrevScreen}
+              onNextScreen={handleNextScreen}
+            />
+          </div>
         </div>
-        <CommandConsole
-          currentScreen={currentScreen}
-          totalScreens={projetoAtivo.assets.length}
-          onPrevProject={handlePrevProject}
-          onNextProject={handleNextProject}
-          onPrevScreen={handlePrevScreen}
-          onNextScreen={handleNextScreen}
-        />
 
       
         <div className={styles.projectsGrid}>

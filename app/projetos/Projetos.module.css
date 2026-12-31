@@ -71,25 +71,40 @@
 }
 
 
+
+
 /* Secção da TV / Esquerda */
 .tvSection {
   margin: auto;
   grid-area: tv;
   position: relative;
-  flex: 1;
-  display: flex;
-  flex-direction: column-reverse;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas:
+    "info tv"
+    "command command";
   gap: 2rem;
-  justify-content: center;
   align-items: center;
+  justify-items: center;
   width: 100%;
 }
 
-@media (min-width: 1200px) {
+@media (max-width: 1199px) {
   .tvSection {
-    flex-direction: row;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "tv"
+      "command"
+      "info";
   }
+}
 
+.tvSection > section {
+  grid-area: tv;
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
 }
 
 .projectInfo {
@@ -194,10 +209,10 @@
 
 
 .commandContainer {
+  grid-area: command;
   width: 100%;
   display: flex;
   justify-content: center;
-  grid-area: command;
 }
 
 /* Sidebar / Direita */

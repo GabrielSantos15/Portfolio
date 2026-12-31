@@ -10,20 +10,19 @@ export const experience: Experiencia[] = [
     institution: "BR Conecta",
     title: "Desenvolvedor de Software Júnior",
     employmentType: "CLT",
-    website: "https://brconecta.com.br/",
-    linkedin: "https://www.linkedin.com/company/br-conecta/",
-    logo: "/assets/logos/br_conecta.png",
+    linkedin: "https://www.linkedin.com/company/brconecta/",
+    logo: "/assets/logos/brc.png",
 
     impactStatement:
-      "Atuação no desenvolvimento de soluções digitais, aplicações web e mobile e integração de sistemas, participando da implementação e evolução de funcionalidades.",
+      "Atuação no desenvolvimento e manutenção de aplicações web e mobile, integração de sistemas e implementação de funcionalidades, utilizando ferramentas de IA como apoio ao ciclo de desenvolvimento.",
 
     journey: [
       {
-        image: "/assets/trajetoria/br-logo.png",
+        image: "/assets/trajetoria/brc/brc-logo.png",
         title: "Desenvolvimento de Aplicações",
         category: "experience",
         description:
-          "Desenvolvimento e manutenção de aplicações web e mobile, participando da implementação de funcionalidades, evolução de sistemas e construção de soluções alinhadas às necessidades dos clientes.",
+          "Desenvolvimento e manutenção de aplicações web e mobile, com implementação de funcionalidades, ajustes em interfaces e evolução de sistemas conforme as necessidades dos projetos.",
         technologies: [
           "Desenvolvimento Web",
           "Desenvolvimento Mobile",
@@ -32,11 +31,11 @@ export const experience: Experiencia[] = [
         ],
       },
       {
-        image: "/assets/trajetoria/desenvolvimento_web.png",
-        title: "Integração e Dados",
-        category: "knowledge",
+        image: "/assets/trajetoria/brc/integracao-sistemas.png",
+        title: "APIs e Integração de Dados",
+        category: "experience",
         description:
-          "Integração entre interfaces e serviços de back-end por meio de APIs REST, além da realização de consultas, validação e manipulação de dados em banco para garantir a consistência e integridade das informações.",
+          "Integração entre interfaces e serviços de back-end por meio de APIs REST, além de consultas, validação e manipulação de dados em banco, contribuindo para a comunicação entre sistemas e a consistência das informações.",
         technologies: [
           "APIs REST",
           "SQL",
@@ -45,16 +44,16 @@ export const experience: Experiencia[] = [
         ],
       },
       {
-        image: "/assets/trajetoria/ia_desenvolvimento.png",
+        image: "/assets/trajetoria/brc/ia-desenvolvimento.png",
         title: "IA Aplicada ao Desenvolvimento",
         category: "experience",
         description:
-          "Utilização de ferramentas de inteligência artificial, como Claude, no fluxo de desenvolvimento para apoiar a implementação de funcionalidades, refatoração de código, investigação técnica e resolução de bugs.",
+          "Utilização de ferramentas de IA generativa, como Claude, para apoiar a implementação de funcionalidades, refatoração de código, investigação de problemas técnicos e resolução de bugs durante o desenvolvimento.",
         technologies: [
           "Claude",
           "IA Generativa",
           "Engenharia de Software",
-          "Refatoração",
+          "Refatoração de Código",
         ],
       },
     ],
@@ -62,12 +61,13 @@ export const experience: Experiencia[] = [
     skills: [
       "Desenvolvimento Web",
       "Desenvolvimento Mobile",
+      "JavaScript",
+      "React",
       "APIs REST",
       "SQL",
       "Banco de Dados",
       "Integração de Sistemas",
       "IA Generativa",
-      "Refatoração de Código",
     ],
   },
 
@@ -77,7 +77,7 @@ export const experience: Experiencia[] = [
     endDate: 2025,
     isCurrent: false,
     institution: "Grupo Petrópolis",
-    title: "Jovem Aprendiz em Governança de TI",
+    title: "Aprendiz em Governança de TI",
     employmentType: "Aprendiz",
     website: "https://www.grupopetropolis.com.br/",
     linkedin:
@@ -85,62 +85,65 @@ export const experience: Experiencia[] = [
     logo: "/assets/logos/grupo_petropolis.jpg",
 
     impactStatement:
-      "Experiência em Governança de TI em um dos maiores grupos cervejeiros do Brasil, com atuação em inteligência de dados, automação de processos, gestão de indicadores e documentação corporativa.",
+      "Atuação em Governança de TI, com experiência em Business Intelligence, automação de processos, gestão de indicadores, ITSM e comunicação corporativa.",
 
     journey: [
       {
-        image: "/assets/trajetoria/temp.jpg",
-        title: "Governança e Processos de TI",
+        image: "/assets/trajetoria/grupo_petropolis/gp-produtos.jpeg",
+        // image: "/assets/trajetoria/grupo_petropolis/grupo_petropolis.png",
+        title: "Governança e Gestão de TI",
         category: "experience",
         description:
-          "Atuação no acompanhamento de processos de Governança de TI, com produção de documentação técnica, elaboração de comunicados internos e apoio à padronização de informações e processos corporativos.",
+          "Acompanhamento de processos de Governança de TI, gestão de demandas via ServiceNow, documentação técnica e apoio à organização e padronização de processos corporativos.",
         technologies: [
           "Governança de TI",
+          "ServiceNow",
+          "ITSM",
+          "SharePoint",
           "Documentação Técnica",
-          "Gestão de Processos",
         ],
       },
       {
-        image: "/assets/trajetoria/automacao_bi.png",
-        title: "Business Intelligence e Automação",
+        image: "/assets/trajetoria/grupo_petropolis/business-intelligence.png",
+        title: "Business Intelligence e Indicadores",
         category: "experience",
         description:
-          "Desenvolvimento de dashboards em Power BI, utilizando consultas SQL para acompanhamento de indicadores e monitoramento de informações operacionais. Criação de fluxos no Power Automate para automatizar notificações e ampliar a visibilidade dos dados.",
-        technologies: ["Power BI", "SQL", "Power Automate", "Dashboards"],
+          "Desenvolvimento de dashboards em Power BI com consultas SQL para acompanhamento de indicadores e monitoramento de informações operacionais, ampliando a visibilidade dos dados para apoiar decisões.",
+        technologies: [
+          "Power BI",
+          "SQL",
+          "Excel",
+          "Dashboards",
+          "Análise de Indicadores",
+        ],
       },
       {
-        image: "/assets/trajetoria/inova_gp.png",
-        title: "Reconhecimento no InovaGP",
+        image: "/assets/trajetoria/grupo_petropolis/inova-gp.png",
+        title: "Automação e Inovação: InovaGP",
         category: "achievement",
         description:
-          "Projeto de monitoramento de normativos de TI reconhecido entre os Top 5 do programa interno de inovação InovaGP. A solução integrou Power BI, Power Automate e SoftExpert para acompanhar prazos e automatizar notificações relacionadas aos documentos normativos.",
+          "Desenvolvimento de uma solução para monitoramento de normativos de TI, integrando Power BI, Power Automate e SoftExpert para acompanhar prazos, identificar pendências e automatizar notificações. Projeto reconhecido entre os Top 5 do InovaGP.",
         technologies: [
           "Power BI",
           "Power Automate",
           "SoftExpert",
           "Automação de Processos",
+          "Integração de Sistemas",
         ],
       },
       {
-        image: "/assets/trajetoria/ferramentas_gp.png",
+        image:
+          "/assets/trajetoria/grupo_petropolis/comunicacao-corporativa.jpeg",
         title: "Comunicação Corporativa de TI",
         category: "experience",
         description:
-          "Produção de comunicados internos, documentação e materiais de orientação relacionados à TI, traduzindo informações técnicas em conteúdos claros e acessíveis para diferentes públicos da organização, apoiando o alinhamento entre a área de tecnologia e as demais áreas do negócio.",
+          "Produção de comunicados internos, documentação e materiais de orientação, traduzindo informações técnicas em conteúdos claros e acessíveis para diferentes públicos e apoiando a comunicação entre TI e áreas de negócio.",
         technologies: [
           "Comunicação Corporativa",
           "Documentação Técnica",
           "Comunicação com Stakeholders",
           "TI e Negócios",
         ],
-      },
-      {
-        image: "/assets/trajetoria/ferramentas_gp.png",
-        title: "ITSM e Indicadores Operacionais",
-        category: "experience",
-        description:
-          "Apoio ao acompanhamento de processos de ITSM por meio do ServiceNow, com monitoramento de chamados, elaboração de relatórios e indicadores operacionais, contribuindo para a visibilidade e organização das demandas de TI.",
-        technologies: ["ServiceNow", "ITSM", "Indicadores", "Relatórios"],
       },
     ],
 
@@ -152,8 +155,10 @@ export const experience: Experiencia[] = [
       "ServiceNow",
       "ITSM",
       "SoftExpert",
+      "SharePoint",
       "Documentação Técnica",
       "Análise de Indicadores",
+      "Comunicação Corporativa",
     ],
 
     highlights: [

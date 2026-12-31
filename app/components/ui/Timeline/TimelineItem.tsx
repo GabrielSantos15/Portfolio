@@ -77,13 +77,15 @@ export default function TimelineItem({ item }: TimelineItemProps) {
     <article ref={itemRef} className={styles.timelineItem}>
       <div className={styles.timelineItemInstitution}>
         <div className={styles.timelineItemTitle}>
-          <Image
-            src={item.logo}
-            alt={item.institution}
-            width={120}
-            height={120}
-            className={styles.logoIcon}
-          />
+          <figure className={styles.logoContainer}>
+            <Image
+              src={item.logo}
+              alt={item.institution}
+              width={120}
+              height={120}
+              className={styles.logoIcon}
+            />
+          </figure>
           <span>
             <h3>{item.title}</h3>
             <nav aria-label={`Links de ${item.institution}`}>
@@ -123,9 +125,9 @@ export default function TimelineItem({ item }: TimelineItemProps) {
       </div>
 
       <div ref={dataRef} className={styles.timelineItemPeriod}>
-        <span className={styles.periodBullet} />
+        <span className={styles.perziodBullet} />
         <span className={styles.periodDate}>
-          {item.startDate} - {item.isCurrent ? "Atualmente" : item.endDate}
+          {item.isCurrent && !item.endDate ? `${"Desde " + item.startDate}` : `${item.startDate} - ${item.endDate}`}
         </span>
       </div>
 

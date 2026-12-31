@@ -1,6 +1,7 @@
+
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import Image from "next/image";
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import styles from "./JourneySlider.module.css";
@@ -19,12 +20,52 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
 export default function JourneySlider({ journey }: JourneySliderProps) {
   const [current, setCurrent] = useState(0);
-  const [loadedImages, setLoadedImages] = useState<Set<string>>(() => new Set());
+  const [loadedImages, setLoadedImages] = useState<Set<string>>(
+    () => new Set()
+  );
+
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
+
   const total = journey?.length ?? 0;
 
   if (!total) return null;
 
-  const go = (index: number) => setCurrent((index + total) % total);
+  const go = (index: number) => {
+    setCurrent((index + total) % total);
+  };
+
+  // Início do gesto
+  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    const touch = e.touches[0];
+
+    touchStart.current = {
+      x: touch.clientX,
+      y: touch.clientY,
+    };
+  };
+
+  // Final do gesto
+  const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (!touchStart.current) return;
+
+    const touch = e.changedTouches[0];
+
+    const deltaX = touch.clientX - touchStart.current.x;
+    const deltaY = touch.clientY - touchStart.current.y;
+
+    touchStart.current = null;
+
+    // Ignora gestos pequenos ou predominantemente verticais
+    if (Math.abs(deltaX) < 50 || Math.abs(deltaX) < Math.abs(deltaY)) {
+      return;
+    }
+
+    if (deltaX < 0) {
+      go(current + 1);
+    } else {
+      go(current - 1);
+    }
+  };
 
   return (
     <section
@@ -34,7 +75,12 @@ export default function JourneySlider({ journey }: JourneySliderProps) {
     >
       <div className={styles.journeyCard}>
         <div className={styles.journeyInner}>
-          <div className={styles.stage} aria-live="polite">
+          <div
+            className={styles.stage}
+            aria-live="polite"
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
+          >
             {journey.map((step, i) => {
               const pos =
                 i === current ? "active" : i < current ? "before" : "after";
@@ -53,6 +99,7 @@ export default function JourneySlider({ journey }: JourneySliderProps) {
                     data-loaded={loadedImages.has(step.image)}
                   >
                     <div className={styles.skeleton} aria-hidden="true" />
+
                     <Image
                       src={step.image}
                       alt={step.title}
@@ -61,10 +108,14 @@ export default function JourneySlider({ journey }: JourneySliderProps) {
                       sizes="(min-width: 1600px) 650px, 100vw"
                       className={styles.image}
                       onLoad={() =>
-                        setLoadedImages((images) => new Set(images).add(step.image))
+                        setLoadedImages(
+                          (images) => new Set(images).add(step.image)
+                        )
                       }
                       onError={() =>
-                        setLoadedImages((images) => new Set(images).add(step.image))
+                        setLoadedImages(
+                          (images) => new Set(images).add(step.image)
+                        )
                       }
                     />
                   </figure>
@@ -79,7 +130,10 @@ export default function JourneySlider({ journey }: JourneySliderProps) {
           </div>
 
           {total > 1 && (
-            <nav className={styles.controls} aria-label="Navegação pelas etapas">
+            <nav
+              className={styles.controls}
+              aria-label="Navegação pelas etapas"
+            >
               <div className={styles.progress}>
                 {journey.map((step, i) => (
                   <button
@@ -106,6 +160,7 @@ export default function JourneySlider({ journey }: JourneySliderProps) {
                 >
                   <FaChevronLeft />
                 </button>
+
                 <button
                   type="button"
                   onClick={() => go(current + 1)}

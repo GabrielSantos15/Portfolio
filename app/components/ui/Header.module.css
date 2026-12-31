@@ -11,17 +11,34 @@
   backdrop-filter: blur(25px);
   background-color: var(--bg-secondary);
   border-bottom: 1px solid #fff;
-  box-shadow: 0px 5px 5px #00000030;
+  box-shadow: 0 5px 5px #00000030;
 }
 
 :global(body.dark) .siteHeader {
-  box-shadow: 0px 5px 5px #00000071;
+  box-shadow: 0 5px 5px #00000071;
 }
 
 .logo {
-  font-weight: bold;
-  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  margin: 0;
 }
+
+.logoImage {
+  display: block;
+  height: 28px;
+  width: auto;
+  transition: height 0.2s ease;
+}
+
+.logoG {
+  transition: filter 0.2s ease;
+}
+
+:global(html:not(.dark)) .logoG {
+  filter: brightness(0.15) contrast(1.2);
+}
+
 
 .initialTransparent {
   position: fixed;
@@ -35,23 +52,21 @@
 }
 
 .siteHeader.hide {
-  box-shadow: none;
   transform: translateY(-100%);
+  box-shadow: none;
 }
 
 .siteHeader.show {
   transform: translateY(0);
 }
 
-/* --- MOBILE  --- */
 .menu {
   position: fixed;
-  top: 0%;
+  top: 0;
   right: -100%;
   width: 70%;
   height: 100vh;
   background: var(--bg-primary);
-  /* Atualizado */
   display: flex;
   flex-direction: column;
   padding-top: 5rem;
@@ -80,7 +95,6 @@
   position: relative;
   text-decoration: none;
   color: inherit;
-  /* Herdará a cor corretamente baseada no tema */
   font-size: 1.2rem;
   font-weight: 500;
   border-bottom: 1px solid #ffffff57;
@@ -94,7 +108,6 @@
   width: 0%;
   height: 3px;
   background-image: linear-gradient(90deg, var(--color-primary), transparent);
-  /* Atualizado */
   transition: all ease-out .3s;
 }
 
@@ -132,16 +145,17 @@
 .themeToggle:hover,
 .menuToggle:hover {
   color: var(--color-primary);
-  /* Atualizado */
 }
 
-/* --- DESKTOP --- */
 @media (min-width: 768px) {
+  .logoImage {
+    height: 34px;
+  }
+
   .menuToggle {
     display: none;
   }
 
-  /* Menu vira barra horizontal */
   .menu {
     position: static;
     width: auto;

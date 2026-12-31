@@ -9,6 +9,7 @@ import ProjectShowcase from "./components/sections/ProjectShowcase";
 import Timeline from "./components/ui/Timeline/Timeline";
 import { experience } from "./data/experiencia";
 import { formacao } from "./data/formacao";
+import Contact from "./components/sections/Contact";
 
 export default function Home() {
   return (
@@ -33,7 +34,7 @@ export default function Home() {
         criar tecnologia com propósito.
       "
       />
-      <section style={{ height: 900 }}></section>
+      <Contact></Contact>
       
     </main>
   );

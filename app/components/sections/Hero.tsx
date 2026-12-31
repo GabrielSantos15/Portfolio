@@ -2,7 +2,6 @@
 
 import {
     FaRegEnvelope,
-    FaCodeBranch,
     FaGithub,
     FaRegCalendarCheck,
     FaInstagram,
@@ -10,11 +9,10 @@ import {
     FaCode,
     FaArrowDown,
 } from "react-icons/fa6";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { useTheme } from "next-themes"; // <-- Importamos o hook
+import { useEffect, useLayoutEffect, useRef } from "react";
+import { useTheme } from "next-themes";
 import styles from "./Hero.module.css";
 import { FaMapMarkerAlt } from "react-icons/fa";
-
 
 const LIGHT_COLOR = "rgb(167, 4, 4)";
 const DARK_COLOR = "rgb(179, 7, 7)";
@@ -23,56 +21,71 @@ const TRAIL_PARTICLES = 2;
 const EXPLOSION_PARTICLES = 20;
 const MAX_PARTICLES = 300;
 
+/* ------------------------------------------------------------------ *
+ *  FÍSICA — tudo em UNIDADES POR SEGUNDO (independe de FPS)
+ *  Os valores abaixo equivalem ao comportamento original a 60 FPS
+ *  numa tela de referência (diagonal ~1650px, ex.: 1440x810).
+ * ------------------------------------------------------------------ */
+const REFERENCE_DIAGONAL = 1650;
+const MIN_SCALE = 0.55;
+const MAX_SCALE = 1.6;
+
+const GRAVITY = 220;          // px/s²  (0.08 px/frame² * 60²)
+const SWAY_AMPLITUDE = 120;    // px/s   (1.5 px/frame * 60)
+const AIR_DRAG_PER_FRAME = 0.98;   // aplicado como pow(0.98, dt*60)
+const SIZE_DECAY_PER_FRAME = 0.985; // aplicado como pow(0.985, dt*60)
+const MIN_SIZE = 5;           // px de referência (multiplicado por scale)
+const MAX_DT = 0.05;          // segundos — evita "saltos" ao voltar de outra aba
+const POINTER_THROTTLE_MS = 16;
+const POINTER_INFLUENCE = 0.1;
+
 type Point = {
     x: number;
     y: number;
 };
 
-interface ParticleConfig {
-    position: Point;
-    vel: Point;
-    size: number;
-}
+const rand = (min: number, max: number) => min + Math.random() * (max - min);
 
 class Particle {
-    position: { x: number; y: number };
-    vel: { x: number; y: number };
+    position: Point;
+    vel: Point; // px/s
     size: number;
     angle: number;
-    spin: number;
+    spin: number;      // rad/s
     swayPhase: number;
-    swaySpeed: number;
+    swaySpeed: number; // rad/s
 
     constructor({ position, vel, size }: { position: Point; vel: Point; size: number }) {
         this.position = { ...position };
         this.vel = { ...vel };
         this.size = size;
-        
-        // Novas propriedades para a animação da pétala
-        this.angle = Math.random() * Math.PI * 2; // Rotação inicial
-        this.spin = (Math.random() - 0.5) * 0.15; // Velocidade do rodopio
-        this.swayPhase = Math.random() * Math.PI * 2; // Ponto inicial do balanço (seno)
-        this.swaySpeed = Math.random() * 0.05 + 0.02; // Velocidade com que balança
+
+        this.angle = Math.random() * Math.PI * 2;
+        this.spin = (Math.random() - 0.5) * 9;   // era 0.15 rad/frame
+        this.swayPhase = Math.random() * Math.PI * 2;
+        this.swaySpeed = rand(1.2, 4.2);         // era 0.02–0.07 rad/frame
     }
 
-    update() {
-        // Física: Atrito no ar (abranda a explosão inicial) e gravidade leve
-        this.vel.x *= 0.98; 
-        this.vel.y += 0.08; 
+    update(dt: number, scale: number) {
+        const frames = dt * 60; // "quantos frames de 60fps cabem neste dt"
 
-        // Movimento: Adiciona o balanço suave do vento (Math.sin) ao eixo X
-        this.position.x += this.vel.x + Math.sin(this.swayPhase) * 1.5;
-        this.position.y += this.vel.y;
+        // Atrito no ar e gravidade
+        this.vel.x *= Math.pow(AIR_DRAG_PER_FRAME, frames);
+        this.vel.y += GRAVITY * scale * dt;
 
-        // Atualiza a rotação e a fase do balanço
-        this.angle += this.spin;
-        this.swayPhase += this.swaySpeed;
+        // Movimento + balanço do vento
+        this.position.x +=
+            (this.vel.x + Math.sin(this.swayPhase) * SWAY_AMPLITUDE * scale) * dt;
+        this.position.y += this.vel.y * dt;
 
-        // As pétalas diminuem gradualmente até desaparecerem (efeito de profundidade/morte)
-        this.size *= 0.985;
+        // Rotação e fase do balanço
+        this.angle += this.spin * dt;
+        this.swayPhase += this.swaySpeed * dt;
 
-        // Retorna false quando fica muito pequena, para ser removida do array pelo seu loop
-        return this.size > 5;
+        // Encolhe com o tempo
+        this.size *= Math.pow(SIZE_DECAY_PER_FRAME, frames);
+
+        return this.size > MIN_SIZE * scale;
     }
 
     draw(ctx: CanvasRenderingContext2D, color: string) {
@@ -80,18 +93,17 @@ class Particle {
         ctx.translate(this.position.x, this.position.y);
         ctx.rotate(this.angle);
 
-        // Desenho da Pétala (Sakura) com curvas de Bézier
         ctx.beginPath();
         ctx.moveTo(0, -this.size);
-        
-        // Lado direito da pétala (mais gordinho)
+
+        // Lado direito (mais gordinho)
         ctx.bezierCurveTo(
             this.size, -this.size * 0.5,
             this.size, this.size,
             0, this.size
         );
-        
-        // Lado esquerdo da pétala (mais achatado, para criar assimetria natural)
+
+        // Lado esquerdo (mais achatado)
         ctx.bezierCurveTo(
             -this.size * 0.5, this.size * 0.5,
             -this.size * 0.5, -this.size * 0.5,
@@ -103,6 +115,7 @@ class Particle {
         ctx.restore();
     }
 }
+
 function getPointFromEvent(canvas: HTMLCanvasElement, event: Event): Point {
     const rect = canvas.getBoundingClientRect();
     const touchEvent = event as unknown as TouchEvent;
@@ -114,6 +127,11 @@ function getPointFromEvent(canvas: HTMLCanvasElement, event: Event): Point {
         x: source.clientX - rect.left,
         y: source.clientY - rect.top,
     };
+}
+
+function getScale() {
+    const diagonal = Math.hypot(window.innerWidth, window.innerHeight);
+    return Math.min(MAX_SCALE, Math.max(MIN_SCALE, diagonal / REFERENCE_DIAGONAL));
 }
 
 export default function Hero() {
@@ -133,47 +151,81 @@ export default function Hero() {
         const ctx = canvas.getContext("2d");
         if (!ctx) return;
 
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-
         const particles: Particle[] = [];
-        let lastPointerPos: Point = { x: 0, y: 0 };
-        let animationId: number;
-        let lastTime = 0;
+        let lastPointerPos: Point | null = null;
+        let lastEventTime = 0;
+        let animationId = 0;
+        let lastFrameTime = performance.now();
 
-        const handleResize = () => {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
+        // Tamanho em pixels CSS + fator de densidade (retina)
+        let width = 0;
+        let height = 0;
+        let dpr = 1;
+        let scale = 1;
+
+        const setupCanvas = () => {
+            const parent = canvas.parentElement;
+            if (!parent) return;
+
+            const rect = parent.getBoundingClientRect();
+            width = rect.width;
+            height = rect.height;
+
+            dpr = Math.min(window.devicePixelRatio || 1, 2);
+            scale = getScale();
+
+            canvas.width = Math.round(width * dpr);
+            canvas.height = Math.round(height * dpr);
+
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         };
+
+        setupCanvas();
+
+        const handleResize = () => setupCanvas();
 
         const handlePointerMove = (event: Event) => {
             const now = performance.now();
-            if (now - lastTime < 16) return;
-            lastTime = now;
+            if (now - lastEventTime < POINTER_THROTTLE_MS) return;
+
+            const elapsed = Math.max((now - lastEventTime) / 1000, 0.008);
+            lastEventTime = now;
 
             const { x, y } = getPointFromEvent(canvas, event);
-            const dx = x - lastPointerPos.x;
-            const dy = y - lastPointerPos.y;
 
-            if (Math.abs(dx) > 1 || Math.abs(dy) > 1) {
-                for (let i = 0; i < TRAIL_PARTICLES; i++) {
-                    const angle = Math.random() * Math.PI * 2;
-                    const speed = Math.random() * 2 + 1;
+            if (lastPointerPos) {
+                const dx = x - lastPointerPos.x;
+                const dy = y - lastPointerPos.y;
 
-                    particles.push(
-                        new Particle({
-                            position: { x, y },
-                            vel: {
-                                x: Math.cos(angle) * speed + dx * 0.1,
-                                y: Math.sin(angle) * speed + dy * 0.1,
-                            },
-                            size: Math.random() * 25 + 10,
-                        })
-                    );
+                if (Math.abs(dx) > 1 || Math.abs(dy) > 1) {
+                    // Velocidade do ponteiro em px/s (independe da taxa de eventos)
+                    const maxV = 1500 * scale;
+                    const pvx = Math.max(-maxV, Math.min(maxV, (dx / elapsed) * POINTER_INFLUENCE));
+                    const pvy = Math.max(-maxV, Math.min(maxV, (dy / elapsed) * POINTER_INFLUENCE));
+
+                    for (let i = 0; i < TRAIL_PARTICLES; i++) {
+                        const angle = Math.random() * Math.PI * 2;
+                        const speed = (Math.random() * 2 + 1) * 60 * scale;
+
+                        particles.push(
+                            new Particle({
+                                position: { x, y },
+                                vel: {
+                                    x: Math.cos(angle) * speed + pvx,
+                                    y: Math.sin(angle) * speed + pvy,
+                                },
+                                size: (Math.random() * 25 + 10) * scale,
+                            })
+                        );
+                    }
                 }
             }
 
             lastPointerPos = { x, y };
+        };
+
+        const handlePointerLeave = () => {
+            lastPointerPos = null; // evita rajada quando o mouse volta
         };
 
         const handlePointerDown = (event: Event) => {
@@ -181,7 +233,7 @@ export default function Hero() {
 
             for (let i = 0; i < EXPLOSION_PARTICLES; i++) {
                 const angle = Math.random() * Math.PI * 2;
-                const speed = Math.random() * 4 + 2;
+                const speed = (Math.random() * 4 + 2) * 60 * scale;
 
                 particles.push(
                     new Particle({
@@ -190,7 +242,7 @@ export default function Hero() {
                             x: Math.cos(angle) * speed,
                             y: Math.sin(angle) * speed,
                         },
-                        size: Math.random() * 25 + 8,
+                        size: (Math.random() * 25 + 8) * scale,
                     })
                 );
             }
@@ -198,18 +250,22 @@ export default function Hero() {
             if (navigator.vibrate) navigator.vibrate(10);
         };
 
-        function animate() {
-            ctx!.clearRect(0, 0, canvas!.width, canvas!.height);
+        function animate(now: number) {
+            // dt em segundos, limitado para não "teleportar" após aba em segundo plano
+            const dt = Math.min((now - lastFrameTime) / 1000, MAX_DT);
+            lastFrameTime = now;
+
+            ctx!.clearRect(0, 0, width, height);
 
             const color = colorRef.current;
 
             ctx!.shadowColor = color;
-            ctx!.shadowBlur = 10;
+            ctx!.shadowBlur = 10 * scale * dpr; // shadowBlur ignora a transformação
 
             for (let i = particles.length - 1; i >= 0; i--) {
                 const particle = particles[i];
 
-                if (!particle.update()) {
+                if (!particle.update(dt, scale)) {
                     particles.splice(i, 1);
                     continue;
                 }
@@ -224,19 +280,22 @@ export default function Hero() {
             animationId = requestAnimationFrame(animate);
         }
 
-        animate();
+        animationId = requestAnimationFrame(animate);
 
         canvas.addEventListener("pointermove", handlePointerMove);
+        canvas.addEventListener("pointerleave", handlePointerLeave);
         canvas.addEventListener("pointerdown", handlePointerDown);
         window.addEventListener("resize", handleResize);
 
         return () => {
             cancelAnimationFrame(animationId);
             canvas.removeEventListener("pointermove", handlePointerMove);
+            canvas.removeEventListener("pointerleave", handlePointerLeave);
             canvas.removeEventListener("pointerdown", handlePointerDown);
             window.removeEventListener("resize", handleResize);
         };
     }, []);
+    
 
     const isWorkana = process.env.NEXT_PUBLIC_PORTFOLIO_VARIANT === "workana";
 
@@ -298,7 +357,7 @@ export default function Hero() {
                     </span>
                 </div>
 
-                {!isWorkana ?
+                {!isWorkana ? (
                     <>
                         <div className={styles.contatoItem}>
                             <a href="mailto:gabriel.santos.tech256@gmail.com">
@@ -317,38 +376,50 @@ export default function Hero() {
                             >
                                 <FaGithub />
                             </a>
-                            <a href="https://www.linkedin.com/in/gabrielsantos1509/" target="_blank" rel="noreferrer">
+                            <a
+                                href="https://www.linkedin.com/in/gabrielsantos1509/"
+                                target="_blank"
+                                rel="noreferrer"
+                            >
                                 <FaLinkedin />
                             </a>
-                            <a href="https://www.instagram.com/gabrieldos5689/" target="_blank" rel="noreferrer">
+                            <a
+                                href="https://www.instagram.com/gabrieldos5689/"
+                                target="_blank"
+                                rel="noreferrer"
+                            >
                                 <FaInstagram />
                             </a>
                         </div>
-                    </> :
-                 <>
-                        {/* 1. Substitui o Contato por um Call to Action interno */}
+                    </>
+                ) : (
+                    <>
                         <div className={styles.contatoItem}>
-                            <a href="#projetos"> {/* Coloque aqui o ID da sua secção de projetos */}
+                            <a href="#projetos">
                                 <span className={styles.iconContato}>
-                                    <FaArrowDown /> {/* Não se esqueça de importar este ícone! */}
+                                    <FaArrowDown />
                                 </span>
                                 <h4>Projetos</h4>
                             </a>
                         </div>
 
-                        {/* 2. Substitui as redes sociais por um texto para manter o grid intacto */}
-                        <div className={styles.redesSociais} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                             <span style={{ 
-                                 fontFamily: 'var(--font-heading)', 
-                                 fontSize: '0.8rem', 
-                                 letterSpacing: '2px', 
-                                 opacity: 0.8 
-                             }}>
-                                 WORKANA FREELANCER
-                             </span>
+                        <div
+                            className={styles.redesSociais}
+                            style={{ display: "flex", alignItems: "center", justifyContent: "center" }}
+                        >
+                            <span
+                                style={{
+                                    fontFamily: "var(--font-heading)",
+                                    fontSize: "0.8rem",
+                                    letterSpacing: "2px",
+                                    opacity: 0.8,
+                                }}
+                            >
+                                WORKANA FREELANCER
+                            </span>
                         </div>
                     </>
-                }
+                )}
             </footer>
 
             <canvas ref={canvasRef} />

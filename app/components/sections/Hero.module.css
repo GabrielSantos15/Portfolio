@@ -6,6 +6,7 @@
     grid-template-rows: 100dvh auto;
     align-items: center;
     position: relative;
+    overflow: hidden;
 }
 
 .heroContent {
@@ -56,17 +57,15 @@
     text-shadow: 5px 5px 15px #00000080;
 }
 
-
 .homeSection canvas {
-    position: absolute;
-    top: 0;
-    width: 100%;
-    height: 100dvh;
-    z-index: 0;
-    touch-action: pan-y;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 0;
+  touch-action: pan-y;
 }
-
-
 .heroDecorations {
     display: flex;
     justify-content: space-between;

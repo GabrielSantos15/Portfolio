@@ -1,0 +1,406 @@
+.contactSection {
+    min-height: 100vh;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: clamp(2rem, 4vw, 4rem);
+    padding: 2rem clamp(1rem, 5vw, 3rem);
+    max-width: 1700px;
+    margin: 0 auto;
+}
+
+/* Títulos e cabeçalho */
+
+.contactSection h3 {
+    position: relative;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    font-family: var(--font-heading);
+    width: fit-content;
+    margin-bottom: 0.75em;
+}
+
+.contactSection h3::before {
+    content: "";
+    height: 5px;
+    width: 100%;
+    background-image: linear-gradient(90deg,
+            var(--color-primary),
+            transparent);
+    position: absolute;
+    top: 100%;
+    left: 0;
+}
+
+.contactSection p {
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    line-height: 1.5;
+}
+
+.sectionHeader {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 100%;
+    align-items: center;
+    gap: 1em;
+    margin: 1em 0 3rem;
+}
+
+.sectionHeader h2 {
+    text-align: center;
+    font-size: clamp(2.2rem, 3vw, 4rem);
+    text-transform: uppercase;
+    font-family: var(--font-heading);
+}
+
+.sectionHeader p {
+    text-align: center;
+    font-size: clamp(1.1rem, 2vw, 1.3rem);
+}
+
+/* Colunas principais */
+
+.contactSection>article {
+    flex: 1 1 400px;
+    min-width: 0;
+    max-width: 750px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.formsContainer {
+    height: fit-content;
+    box-shadow: 5px 5px 10px #0000001f;
+
+    /* clip-path: polygon(20px 0%,
+            calc(100% - 20px) 0%,
+            100% 20px,
+            100% calc(100% - 20px),
+            calc(100% - 20px) 100%,
+            20px 100%,
+            0% calc(100% - 20px),
+            0% 20px); */
+}
+
+/* Formulário */
+
+.contactSection form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    background-color: var(--bg-card);
+    padding: clamp(1rem, 2vw, 1.5rem);
+    border-radius: 4px;
+}
+
+.contactSection form input,
+.contactSection form textarea,
+.contactSection form select {
+    border: none;
+    outline: none;
+    color: color-mix(in srgb, currentColor 60%, transparent);
+    padding: 0.65rem;
+    width: 100%;
+    background-color: var(--bg-primary);
+    font-size: 1rem;
+    resize: vertical;
+    border-radius: 3px;
+    transition: outline 0.2s ease, background-color 0.2s ease;
+    color: var(--text-muted);
+}
+
+.contactSection form input:focus,
+.contactSection form textarea:focus,
+.contactSection form select:focus {
+    color: inherit;
+    outline: 1px solid var(--color-primary);
+}
+
+.contactSection form label {
+    display: block;
+    opacity: 0.8;
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+}
+
+.contactSection form span:has(input:required) label::after,
+.contactSection form span:has(textarea:required) label::after,
+.contactSection form span:has(select:required) label::after {
+    content: " *";
+    font-weight: bold;
+    color: var(--color-primary);
+}
+
+.contactSection form fieldset {
+    border: none;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+}
+
+.contactSection form fieldset span {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.contactSection form textarea {
+    min-height: 110px;
+}
+
+.contactSection form button[type="submit"] {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 42px;
+    padding: 0.65rem 1rem;
+    color: #fff;
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    transition:
+        background-position 0.6s ease,
+        opacity 0.2s ease,
+        filter 0.2s ease,
+        transform 0.2s ease;
+}
+
+.contactSection form button[type="submit"]:hover:not(:disabled) {
+    filter: brightness(1.15);
+}
+
+.contactSection form button[type="submit"]:active:not(:disabled) {
+    transform: scale(0.99);
+}
+
+.contactSection form button[type="submit"]:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.contactSection form input:disabled,
+.contactSection form textarea:disabled,
+.contactSection form select:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Organização dos campos */
+
+.senderInfo {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.messageContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+/* E-mail */
+
+.emailContainer {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    border-radius: 5px;
+    background-color: var(--bg-secondary);
+}
+
+.emailContainer a {
+    color: var(--text-muted);
+    padding: 0.5em 1em;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.emailContainer button {
+    all: unset;
+    display: grid;
+    place-content: center;
+    padding: .2em;
+    color: inherit;
+    background: transparent;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all .2s ease;
+    height: 2em;
+    aspect-ratio: 1/1;
+}
+
+.emailContainer button:hover {
+    color: var(--color-primary);
+    background-color: var(--bg-card);
+}
+
+.emailContainer button.success {
+    color: #22c55e;
+}
+
+.emailContainer svg {
+    font-size: 1.2rem;
+}
+
+/* WhatsApp */
+
+.whatsappButton {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background-color: #25D366;
+    border: 1.5px solid #25D366;
+    color: #fff;
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: 0.2s;
+    width: fit-content;
+}
+
+.whatsappButton:hover {
+    filter: brightness(0.9);
+}
+
+:global(.dark) .whatsappButton {
+    background-color: transparent;
+    color: #25D366;
+}
+
+:global(.dark) .whatsappButton:hover {
+    background-color: rgba(37, 211, 102, 0.1);
+}
+
+.whatsappButton svg {
+    font-size: 2rem;
+}
+
+/* Informações profissionais */
+
+.contactDetails {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 1rem 0;
+}
+
+.contactDetail {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    color: color-mix(in srgb, currentColor 80%, transparent);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.contactDetail svg {
+    flex-shrink: 0;
+    margin-top: 3px;
+    font-size: 1.1rem;
+    color: var(--color-primary);
+}
+
+/* Redes sociais */
+
+.socialLinks {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.socialLinks a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: inherit;
+    font-size: 2rem;
+    margin-top: 10px;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.socialLinks a:hover {
+    color: var(--color-primary);
+    transform: translateY(-3px);
+}
+
+/* Organização do contato */
+
+.contatoContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.2rem;
+    margin-top: 1.5rem;
+}
+
+/* Carregamento */
+
+.loadingSpinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: contactSpin 0.7s linear infinite;
+}
+
+@keyframes contactSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Acessibilidade */
+
+.contactSection a:focus-visible,
+.contactSection button:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 4px;
+}
+
+/* Responsividade */
+
+@media (max-width: 700px) {
+    .contactSection {
+        padding: 1rem;
+        gap: 2.5rem;
+    }
+
+    .sectionHeader {
+        margin: 1rem 0;
+    }
+
+    .contactSection>article {
+        flex-basis: 100%;
+    }
+
+    .senderInfo {
+        grid-template-columns: 1fr;
+    }
+
+    .contactSection form {
+        padding: 1rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .loadingSpinner {
+        animation: none;
+    }
+
+    .contactSection *,
+    .contactSection *::before,
+    .contactSection *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}

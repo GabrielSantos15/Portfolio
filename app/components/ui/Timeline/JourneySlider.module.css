@@ -4,7 +4,7 @@
   padding: 1em;
   width: min(650px, 100%);
   /* glow fica no pai, porque o clip-path do filho cortaria o filter */
-  filter: drop-shadow(0 0 18px color-mix(in srgb, var(--color-primary) 28%, transparent));
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--color-primary) 28%, transparent));
 }
 
 /* Borda de 1px em gradiente que acompanha o chanfro */
@@ -28,6 +28,9 @@
   clip-path: polygon(0 19px, 19px 0, 100% 0, 100% calc(100% - 19px), calc(100% - 19px) 100%, 0 100%);
 }
 
+.stage {
+  touch-action: pan-y pinch-zoom;
+}
 /* ---------- Palco: todos os slides na mesma célula ---------- */
 .stage {
   display: grid;
@@ -75,7 +78,7 @@
   inset: 0;
   background: linear-gradient(
     to top,
-    color-mix(in srgb, var(--color-primary-darker) 70%, transparent),
+    color-mix(in srgb, #000 40%, transparent),
     transparent 45%
   );
   pointer-events: none;

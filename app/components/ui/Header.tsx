@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { FaMoon, FaCircle, FaCode, FaBars, FaXmark } from "react-icons/fa6";
+import { FaMoon, FaCircle, FaBars, FaXmark } from "react-icons/fa6";
 import { useTheme } from "next-themes";
 import styles from "./Header.module.css";
 import Link from "next/link";
@@ -63,9 +63,39 @@ export default function Header({
     ${initialTransparent ? styles.initialTransparent : ""}
   `}
     >
-      <Link href="/" onClick={closeMenu}>
+      <Link href="/" onClick={closeMenu} aria-label="Ir para o início">
         <figure className={styles.logo}>
-          <FaCode />
+          <svg
+            className={styles.logoImage}
+            viewBox="0 0 364 180"
+            color="#FFFFFF"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <defs>
+              <linearGradient
+                id="logoRed"
+                x1="0"
+                y1="0"
+                x2="1"
+                y2="1"
+              >
+                <stop offset="0" stopColor="#F01414" />
+                <stop offset="1" stopColor="#A80606" />
+              </linearGradient>
+            </defs>
+            <g transform="translate(14 0) skewX(-8)">
+              <path
+                className={styles.logoG}
+                fill="currentColor"
+                d="M50 20H170V50H50V130H140V104H100V76H170V130Q170 160 140 160H50Q20 160 20 130V50Q20 20 50 20Z"
+              />
+              <path
+                fill="url(#logoRed)"
+                d="M222 20H312L342 50H222V76H312Q342 76 342 106V130Q342 160 312 160H192V130H312V104H222Q192 104 192 74V50Q192 20 222 20Z"
+              />
+            </g>
+          </svg>
         </figure>
       </Link>
 
