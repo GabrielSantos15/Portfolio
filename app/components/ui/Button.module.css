@@ -1,0 +1,39 @@
+.button {
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  /* Gradiente base com um "facho" de luz prateado no meio */
+  background: linear-gradient(110deg, #18181b 30%, #f4f4f5 50%, #18181b 70%);
+  background-size: 250% 100%;
+  background-position: 0% 0%;
+  
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: 25px;
+  font-family: var(--font-heading, sans-serif);
+  font-size: 1.1rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+  transition: background-position 0.6s ease, transform 0.2s ease, box-shadow 0.3s ease;
+  border: 1px solid #fff;
+  box-shadow: 0 0 10px #ffffff9c;
+  text-shadow: 1px 1px 2px #00000065;
+}
+
+.button:hover {
+  /* Move o facho de luz de um lado ao outro criando o reflexo */
+  background-position: 100% 0%;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.4);
+
+}
+
+.button:active {
+  transform: translateY(0);
+}

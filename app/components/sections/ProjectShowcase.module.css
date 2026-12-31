@@ -1,0 +1,29 @@
+.section {
+    min-height: 100vh;
+    padding: 2em 0;
+    width: 100%;
+    max-width: 1850px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.sectionHeader {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+}
+
+.sectionHeader h2 {
+    font-size: clamp(1.2rem, 4vw, 4rem);
+    text-transform: uppercase;
+    font-family: var(--font-heading);
+    margin: .5em 0;
+}
+
+.sectionHeader p {
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    margin-bottom: .5em;
+}
+

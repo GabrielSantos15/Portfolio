@@ -1,0 +1,248 @@
+.journeySlider {
+  grid-area: cards;
+  margin: auto;
+  padding: 1em;
+  width: min(650px, 100%);
+  /* glow fica no pai, porque o clip-path do filho cortaria o filter */
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--color-primary) 28%, transparent));
+}
+
+/* Borda de 1px em gradiente que acompanha o chanfro */
+.journeyCard {
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    var(--color-primary) 0%,
+    color-mix(in srgb, var(--bg-card) 8%, transparent) 45%,
+    color-mix(in srgb, var(--bg-card) 4%, transparent) 100%
+  );
+  clip-path: polygon(0 20px, 20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
+}
+
+.journeyInner {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1em;
+  padding: 1em;
+  background: var(--bg-card);
+  clip-path: polygon(0 19px, 19px 0, 100% 0, 100% calc(100% - 19px), calc(100% - 19px) 100%, 0 100%);
+}
+
+.stage {
+  touch-action: pan-y pinch-zoom;
+}
+/* ---------- Palco: todos os slides na mesma célula ---------- */
+.stage {
+  display: grid;
+}
+
+.slide {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+
+  /* saindo */
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.35s ease,
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.35s;
+}
+
+.slide[data-pos="before"] { transform: translateX(-28px); }
+.slide[data-pos="after"]  { transform: translateX(28px); }
+
+.slide[data-pos="active"] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(0);
+  transition-delay: 0.08s, 0.08s, 0s;
+}
+
+/* ---------- Imagem ---------- */
+.media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  clip-path: polygon(0 20px, 20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
+}
+
+.media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, #000 40%, transparent),
+    transparent 45%
+  );
+  pointer-events: none;
+}
+
+.skeleton {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    color-mix(in srgb, var(--bg-secondary) 75%, transparent) 20%,
+    color-mix(in srgb, var(--color-primary) 24%, var(--bg-secondary)) 40%,
+    color-mix(in srgb, var(--bg-secondary) 75%, transparent) 60%
+  );
+  background-size: 200% 100%;
+  animation: image-loading 1.4s ease-in-out infinite;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.media[data-loaded="true"] .skeleton {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.image {
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.07);
+  transition:
+    opacity 0.25s ease,
+    transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.media[data-loaded="true"] .image {
+  opacity: 1;
+}
+
+.slide[data-pos="active"] .image {
+  transform: scale(1);
+}
+
+.tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 1;
+  padding: 2px 8px;
+  font-family: var(--font-heading, inherit);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  color: var(--color-primary);
+  background: var(--bg-secondary);
+  border-left: 2px solid var(--color-primary);
+}
+
+@keyframes image-loading {
+  to { background-position: -200% 0; }
+}
+
+
+/* ---------- Texto ---------- */
+.copy h4 {
+  font-family: var(--font-heading, inherit);
+  font-size: clamp(1.2rem, 3vw, 1.6rem);
+  line-height: 1.2;
+}
+
+.copy p {
+  margin-top: 8px;
+  font-size: clamp(0.95rem, 2vw, 1.1rem);
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+/* ---------- Controles ---------- */
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  padding-top: 0.9em;
+  border-top: 1px solid color-mix(in srgb, var(--text-muted) 20%, transparent);
+}
+
+.progress {
+  display: flex;
+  flex: 1;
+  gap: 6px;
+}
+
+.bar {
+  flex: 1;
+  max-width: 44px;
+  height: 14px;               /* área de clique maior */
+  padding: 0;
+  background: transparent;
+  border: 0;
+  position: relative;
+  cursor: pointer;
+}
+
+.bar::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 3px;
+  translate: 0 -50%;
+  background: color-mix(in srgb, var(--text-muted) 35%, transparent);
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+.bar[data-active="true"]::before {
+  background: var(--color-primary);
+  box-shadow: 0 0 10px var(--color-primary);
+}
+
+.counter {
+  font-family: var(--font-heading, inherit);
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+
+.counter b {
+  color: var(--color-primary-soft);
+  font-weight: 600;
+}
+
+.arrows {
+  display: flex;
+  gap: 8px;
+}
+
+.arrows button {
+  display: grid;
+  place-content: center;
+  width: 40px;
+  height: 40px;
+  font-size: 0.9rem;
+  color: var(--color-primary-dark);
+  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--text-muted) 55%, transparent);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: border-color 0.3s, box-shadow 0.3s, background 0.3s;
+}
+
+.arrows button:hover,
+.arrows button:focus-visible {
+  border-color: var(--color-primary);
+  background: color-mix(in srgb, var(--color-primary) 15%, transparent);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--color-primary) 55%, transparent);
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide,
+  .image {
+    transition: opacity 0.2s ease;
+    transform: none !important;
+  }
+
+  .skeleton {
+    animation: none;
+  }
+}
