@@ -118,7 +118,6 @@ function ScreenAsset({
           ref={videoRef}
           src={path}
           className={`${styles.assetContent} ${loaded ? styles.assetVisible : styles.assetHidden} ${styles.fadeIn}`}
-          poster="/assets/Gabriel_foto.png"
           autoPlay
           loop
           controls
