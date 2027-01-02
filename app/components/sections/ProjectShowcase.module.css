@@ -16,7 +16,7 @@
 }
 
 .sectionHeader h2 {
-    font-size: clamp(1.2rem, 4vw, 4rem);
+    font-size: clamp(2.2rem, 3vw, 4rem);
     text-transform: uppercase;
     font-family: var(--font-heading);
     margin: .5em 0;
@@ -26,4 +26,3 @@
     font-size: clamp(1rem, 2vw, 1.3rem);
     margin-bottom: .5em;
 }
-
